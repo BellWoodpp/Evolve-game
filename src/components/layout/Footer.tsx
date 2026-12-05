@@ -50,7 +50,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-5">
           <div className="space-y-4">
             <Link href="/" className="text-lg font-semibold tracking-tight">
-              Evolve Game Two
+              Evolve Game
             </Link>
             <p className="text-sm text-neutral-300 max-w-xs">
               A focused, fast-paced browser experience built for short bursts of play and evolving progression.
@@ -93,7 +93,7 @@ export default function Footer() {
 
         <div className="mt-12 border-t border-neutral-800 pt-8">
           <p className="text-sm text-neutral-300">
-            © {currentYear} Evolve Game Two. All rights reserved.
+            © {currentYear} Evolve Game. All rights reserved.
           </p>
         </div>
       </div>

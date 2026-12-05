@@ -1,8 +1,15 @@
 import type { NextConfig } from "next";
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+
+if (process.env.NODE_ENV === "development") {
+  initOpenNextCloudflareForDev();
+}
 
 const nextConfig: NextConfig = {
-  /* config options here */
   reactCompiler: true,
+  images: {
+    unoptimized: true,
+  },
   async redirects() {
     return [
       {
@@ -12,6 +19,16 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/voice/:path*",
+        destination: "https://r2.evolvegame.org/voice/:path*",
+        permanent: false,
+      },
+      {
+        source: "/evolve/photo/:path*",
+        destination: "https://r2.evolvegame.org/photo/:path*",
+        permanent: false,
+      },
+      {
+        source: "/evolve/voice/:path*",
         destination: "https://r2.evolvegame.org/voice/:path*",
         permanent: false,
       },
